@@ -31,10 +31,10 @@ h1 mark{background:var(--pink);color:#14110f;padding:0 .12em;border-radius:.15em
 
 /* Bouton rond */
 .stage{position:relative;width:190px;height:190px;margin:0 auto}
-.stage::before,.stage::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--ink);opacity:0;animation:ping 2.4s ease-out infinite}
+.stage::before,.stage::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--ink);opacity:0;animation:ping 2.4s ease-out infinite;pointer-events:none}
 .stage::after{animation-delay:1.2s}
 @keyframes ping{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.55);opacity:0}}
-.round{position:relative;width:100%;height:100%;display:grid;place-items:center;padding:0;border-radius:50%;cursor:pointer;color:#14110f;background:radial-gradient(circle at 32% 28%,#eaff7a,#c8f432 45%,#9be81c);border:4px solid var(--ink);box-shadow:0 9px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.round{position:relative;z-index:1;width:100%;height:100%;display:grid;place-items:center;padding:0;border-radius:50%;cursor:pointer;color:#14110f;background:radial-gradient(circle at 32% 28%,#eaff7a,#c8f432 45%,#9be81c);border:4px solid var(--ink);box-shadow:0 9px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .round svg{width:84px;height:84px;transition:transform .2s}
 @media (hover:hover){.round:hover{transform:translateY(-3px);box-shadow:0 12px 0 var(--ink)}.round:hover svg{transform:translateY(6px)}}
 .round:active{transform:translateY(8px);box-shadow:0 1px 0 var(--ink)}
