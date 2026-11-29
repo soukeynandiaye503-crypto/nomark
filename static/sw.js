@@ -1,4 +1,4 @@
-const CACHE = 'nomark-v2';
+const CACHE = 'nomark-v3';
 const SHELL = ['/', '/static/icon-192.png', '/static/manifest.webmanifest'];
 
 self.addEventListener('install', e => {
