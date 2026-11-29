@@ -10,6 +10,7 @@
 <link rel="manifest" href="/static/manifest.webmanifest">
 <link rel="icon" href="/static/icon-192.png">
 <link rel="apple-touch-icon" href="/static/icon-192.png">
+<script data-goatcounter="https://soukeye.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <title>NoMark – Vidéos TikTok sans filigrane</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap">
 <style>
@@ -130,6 +131,9 @@ const round=$('round'), dlg=$('dlg'), url=$('url'), msg=$('msg'), hint=$('hint')
 const isTikTok = v => /^https?:\/\/([\w-]+\.)?tiktok\.com\/.{3,}/i.test((v || '').trim());
 const touch = matchMedia('(pointer:coarse)').matches;
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function track(name, title){
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: name, title: title, event: true}); } catch {}
+}
 let busy = false, videoFile = null, timer = null;
 
 function say(t, err){ msg.textContent = t; msg.className = err ? 'err' : ''; }
@@ -171,12 +175,13 @@ async function start(link){
     if (!r.ok) {
       let m = 'Une erreur est survenue.';
       try { m = (await r.json()).error || m; } catch {}
-      dsay(m, 'err'); return;
+      track('echec', 'Téléchargement échoué'); dsay(m, 'err'); return;
     }
+    track('telechargement', 'Téléchargement réussi');
     videoFile = new File([await r.blob()], 'tiktok.mp4', {type:'video/mp4'});
     if (touch) { showReady(); }
     else { await saveVideo(); dlg.close(); say('✓ Vidéo enregistrée !'); }
-  } catch { dsay('Le serveur ne répond pas. Réessayez dans un instant (le premier chargement peut prendre une minute).', 'err'); }
+  } catch { track('echec', 'Téléchargement échoué'); dsay('Le serveur ne répond pas. Réessayez dans un instant (le premier chargement peut prendre une minute).', 'err'); }
   finally { setBusy(false); }
 }
 
