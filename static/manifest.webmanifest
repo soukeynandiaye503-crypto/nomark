@@ -1,0 +1,17 @@
+{
+  "name": "NoMark – TikTok sans filigrane",
+  "short_name": "NoMark",
+  "description": "Enregistrez une vidéo TikTok sans filigrane.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff1d6",
+  "theme_color": "#c8f432",
+  "lang": "fr",
+  "icons": [
+    {"src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
